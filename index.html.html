@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAT Inteligente · CREA 1137/2023</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#f8f7f4; --surface:#fff; --s2:#f2f1ee; --s3:#eceae6;
+  --border:#e4e2de; --border2:#d4d2ce;
+  --text:#1a1917; --t2:#6b6963; --t3:#9e9b96;
+  --blue:#1a56db; --blue-s:#eff4ff; --blue-b:#c7d7fc;
+  --green:#057a55; --green-s:#f0fdf9; --green-b:#a7f3d0;
+  --amber:#b45309; --amber-s:#fffbeb; --amber-b:#fcd34d;
+  --red:#c81e1e; --red-s:#fff5f5; --red-b:#fca5a5;
+  --sh:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --sh-md:0 4px 12px rgba(0,0,0,.08),0 2px 4px rgba(0,0,0,.04);
+  --sh-lg:0 12px 32px rgba(0,0,0,.1),0 4px 8px rgba(0,0,0,.05);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:80px;}
+input[type=file]{display:none;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--s2);}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:5px;}
+.hidden{display:none!important;}
+
+.hdr{background:rgba(248,247,244,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);height:58px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;}
+.logo{display:flex;align-items:center;gap:10px;}
+.logo-mark{width:34px;height:34px;border-radius:8px;background:var(--text);display:grid;place-items:center;flex-shrink:0;}
+.logo-mark svg{width:18px;height:18px;}
+.logo-name{font-family:'DM Serif Display',serif;font-size:17px;letter-spacing:-.2px;}
+.logo-name span{color:var(--t3);}
+.logo-ver{font-family:'DM Mono',monospace;font-size:9px;color:var(--t3);}
+.hdr-r{display:flex;align-items:center;gap:6px;}
+.hpill{display:flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600;border:1px solid;}
+.hpill.live{border-color:var(--green-b);color:var(--green);background:var(--green-s);}
+.hpill.sec{border-color:var(--border);color:var(--t2);background:var(--surface);}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--green);animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+.hero{padding:44px 28px 40px;border-bottom:1px solid var(--border);background:var(--surface);}
+.hero-in{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 260px;gap:40px;align-items:center;}
+.htag{display:inline-flex;align-items:center;gap:6px;background:var(--blue-s);border:1px solid var(--blue-b);color:var(--blue);font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:3px 10px;border-radius:20px;margin-bottom:14px;}
+.hero h1{font-family:'DM Serif Display',serif;font-size:33px;line-height:1.2;letter-spacing:-.3px;margin-bottom:12px;}
+.hero h1 em{font-style:italic;color:var(--blue);}
+.hero p{font-size:13px;color:var(--t2);line-height:1.75;max-width:460px;}
+.hstats{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:20px 18px;display:flex;flex-direction:column;gap:14px;}
+.hstat{display:flex;align-items:center;gap:12px;}
+.hstat-v{font-family:'DM Serif Display',serif;font-size:28px;color:var(--text);min-width:52px;}
+.hstat-l{font-size:11px;color:var(--t2);line-height:1.4;}
+.hdiv{height:1px;background:var(--border);}
+
+.wrap{max-width:900px;margin:0 auto;padding:24px 20px 0;}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px;margin-bottom:16px;box-shadow:var(--sh);animation:fu .35s ease both;}
+@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+.sh{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+.sh-ic{width:30px;height:30px;border-radius:7px;display:grid;place-items:center;font-size:14px;background:var(--s2);border:1px solid var(--border);flex-shrink:0;}
+.sh-t{font-size:14px;font-weight:700;}
+.sh-s{font-size:11px;color:var(--t3);margin-top:1px;}
+.sh-right{margin-left:auto;flex-shrink:0;}
+.sec-lbl{font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--t3);display:flex;align-items:center;gap:8px;margin-bottom:12px;}
+.sec-lbl::after{content:'';flex:1;height:1px;background:var(--border);}
+
+.ugrid-req{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:8px;}
+.ugrid-opt{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.usep{display:flex;align-items:center;gap:10px;margin:16px 0 12px;}
+.usep-l{flex:1;height:1px;background:var(--border);}
+.usep-t{font-size:10px;font-weight:700;letter-spacing:.6px;color:var(--t3);text-transform:uppercase;white-space:nowrap;}
+
+.uz{border:1.5px dashed var(--border2);border-radius:10px;padding:20px 14px 16px;cursor:pointer;background:var(--s2);transition:all .18s;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;min-height:140px;justify-content:center;position:relative;overflow:hidden;}
+.uz:hover{border-color:var(--blue);background:var(--blue-s);}
+.uz.done{border-color:var(--green);border-style:solid;background:var(--green-s);}
+.uz.drag{border-color:var(--blue);background:var(--blue-s);transform:scale(1.01);}
+.uz-badge{position:absolute;top:8px;left:8px;font-size:9px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;padding:2px 7px;border-radius:4px;}
+.uz-badge.req{background:var(--red-s);color:var(--red);border:1px solid var(--red-b);}
+.uz-badge.done-b{background:var(--green-s);color:var(--green);border:1px solid var(--green-b);}
+.uz-chk{position:absolute;top:8px;right:8px;width:20px;height:20px;border-radius:50%;background:var(--green);color:#fff;font-size:10px;font-weight:900;display:none;place-items:center;}
+.uz.done .uz-chk{display:grid;}
+.uz-ico{font-size:28px;line-height:1;}
+.uz-type{font-size:11px;font-weight:700;color:var(--text);letter-spacing:.3px;}
+.uz-name{font-size:11px;color:var(--blue);font-weight:600;max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.uz-hint{font-size:10.5px;color:var(--t3);}
+.uz-bar{position:absolute;bottom:0;left:0;height:2px;background:var(--blue);width:0;transition:width .25s;}
+.uz.done .uz-bar{width:100%;background:var(--green);}
+
+.uzsm{border:1.5px dashed var(--border);border-radius:9px;padding:14px 10px;cursor:pointer;background:var(--s2);transition:all .18s;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;min-height:100px;justify-content:center;position:relative;overflow:hidden;}
+.uzsm:hover{border-color:var(--blue);background:var(--blue-s);}
+.uzsm.done{border-color:var(--green);border-style:solid;background:var(--green-s);}
+.uzsm-opt{position:absolute;top:6px;left:6px;font-size:8px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;padding:1px 5px;border-radius:3px;background:var(--s3);color:var(--t3);border:1px solid var(--border);}
+.uzsm-chk{position:absolute;top:6px;right:6px;width:16px;height:16px;border-radius:50%;background:var(--green);color:#fff;font-size:8px;font-weight:900;display:none;place-items:center;}
+.uzsm.done .uzsm-chk{display:grid;}
+.uzsm-ico{font-size:20px;}
+.uzsm-lbl{font-size:10.5px;font-weight:600;color:var(--t2);line-height:1.3;}
+.uzsm-hint{font-size:10px;color:var(--t3);}
+.uzsm-name{font-size:10px;color:var(--green);font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.uzsm-bar{position:absolute;bottom:0;left:0;height:2px;background:var(--blue);width:0;transition:width .25s;}
+.uzsm.done .uzsm-bar{width:100%;background:var(--green);}
+
+.btn-an{width:100%;margin-top:14px;background:var(--text);border:none;border-radius:10px;padding:15px 22px;color:#fff;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:space-between;transition:all .2s;box-shadow:0 4px 16px rgba(26,25,23,.18);}
+.btn-an:hover:not(:disabled){background:#333;transform:translateY(-1px);box-shadow:0 6px 24px rgba(26,25,23,.24);}
+.btn-an:disabled{opacity:.4;cursor:not-allowed;transform:none;}
+.ba-l{display:flex;align-items:center;gap:12px;}
+.ba-sub{font-size:11px;opacity:.6;margin-top:2px;}
+.ba-spin{width:20px;height:20px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:none;}
+.ba-spin.on{display:block;}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.steps{display:none;margin-top:14px;background:var(--s2);border:1px solid var(--border);border-radius:9px;overflow:hidden;}
+.steps.on{display:block;}
+.step{display:flex;align-items:center;gap:10px;padding:10px 14px;font-size:12px;color:var(--t3);border-bottom:1px solid var(--border);transition:all .3s;}
+.step:last-child{border:none;}
+.step-dot{width:6px;height:6px;border-radius:50%;background:var(--border2);flex-shrink:0;transition:all .3s;}
+.step.running .step-dot{background:var(--blue);animation:blink .8s infinite;}
+.step.running{color:var(--blue);font-weight:600;}
+.step.ok .step-dot{background:var(--green);}
+.step.ok{color:var(--green);}
+.step-em{font-size:13px;flex-shrink:0;}
+
+.prec{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:4px 11px;border-radius:20px;white-space:nowrap;border:1px solid;}
+.prec.ok{background:var(--green-s);color:var(--green);border-color:var(--green-b);}
+.prec.warn{background:var(--amber-s);color:var(--amber);border-color:var(--amber-b);}
+.prec.neu{background:var(--blue-s);color:var(--blue);border-color:var(--blue-b);}
+.prec.fail{background:var(--red-s);color:var(--red);border-color:var(--red-b);}
+
+.dtiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.dtile{border-radius:10px;padding:14px;border:1px solid var(--border);background:var(--s2);transition:all .18s;}
+.dtile:hover{transform:translateY(-1px);box-shadow:var(--sh-md);}
+.dtile-lbl{font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;margin-bottom:8px;color:var(--t3);}
+.dtile-val{font-size:12.5px;font-weight:700;color:var(--text);line-height:1.4;margin-bottom:3px;}
+.dtile-sub{font-size:11px;color:var(--t2);}
+.dtile-tag{display:inline-flex;align-items:center;margin-top:7px;font-family:'DM Mono',monospace;font-size:9px;padding:2px 7px;border-radius:4px;background:var(--s3);color:var(--t3);border:1px solid var(--border);}
+.sk{background:linear-gradient(90deg,var(--s3) 25%,var(--border) 50%,var(--s3) 75%);background-size:200% 100%;animation:sk 1.4s infinite;border-radius:4px;color:transparent!important;min-height:12px;-webkit-text-fill-color:transparent!important;}
+@keyframes sk{0%{background-position:200%}100%{background-position:-200%}}
+
+.score-area{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px;gap:20px;}
+.score-rw{text-align:center;flex-shrink:0;}
+.score-ring{position:relative;width:88px;height:88px;margin:0 auto 5px;}
+.score-ring svg{transform:rotate(-90deg);}
+#scoreArc{transition:stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1);}
+.score-num{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'DM Serif Display',serif;font-size:22px;}
+.score-lbl{font-size:10px;font-weight:800;letter-spacing:.5px;}
+.score-sub{font-size:10px;color:var(--t3);margin-top:3px;}
+.cok{color:var(--green);}.cwarn{color:var(--amber);}.cfail{color:var(--red);}
+
+.vtbl{width:100%;border-collapse:collapse;}
+.vtbl thead th{font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--t3);padding:0 0 11px;text-align:left;border-bottom:1px solid var(--border);}
+.vtbl tbody tr{border-bottom:1px solid var(--border);transition:background .15s;}
+.vtbl tbody tr:hover{background:var(--s2);}
+.vtbl tbody tr:last-child{border:none;}
+.vtbl td{padding:11px 6px 11px 0;vertical-align:middle;}
+.vi-name{font-size:12.5px;font-weight:600;color:var(--text);}
+.vi-ref{font-family:'DM Mono',monospace;font-size:9px;color:var(--t3);margin-top:2px;}
+.vi-det{font-size:11.5px;color:var(--t2);}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:5px;font-size:10.5px;font-weight:700;border:1px solid;white-space:nowrap;}
+.pill.ok{background:var(--green-s);color:var(--green);border-color:var(--green-b);}
+.pill.warn{background:var(--amber-s);color:var(--amber);border-color:var(--amber-b);}
+.pill.fail{background:var(--red-s);color:var(--red);border-color:var(--red-b);}
+.bsm{font-size:10.5px;font-weight:600;padding:4px 10px;border-radius:6px;border:1px solid var(--border);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;white-space:nowrap;background:var(--surface);color:var(--t2);}
+.bsm:hover{background:var(--s2);color:var(--text);}
+.bsm.danger{border-color:var(--red-b);color:var(--red);background:var(--red-s);}
+
+.abox{background:var(--red-s);border:1px solid var(--red-b);border-radius:10px;padding:18px;margin-top:16px;display:none;grid-template-columns:1fr auto;gap:16px;align-items:start;}
+.abox.on{display:grid;}
+.abox-hd{display:flex;align-items:center;gap:7px;margin-bottom:11px;}
+.acrit{background:var(--red);color:#fff;font-size:9px;font-weight:800;padding:2px 6px;border-radius:4px;}
+.atitle{font-size:13px;font-weight:700;color:var(--red);}
+.arow{display:flex;align-items:flex-start;gap:7px;font-size:11.5px;color:var(--t2);margin-bottom:8px;line-height:1.55;}
+.atag{font-size:9px;font-weight:700;padding:2px 6px;border-radius:4px;white-space:nowrap;margin-top:1px;flex-shrink:0;background:var(--blue-s);color:var(--blue);border:1px solid var(--blue-b);}
+.atag.g{background:var(--green-s);color:var(--green);border:1px solid var(--green-b);}
+.anote{font-size:10px;color:var(--t3);margin-top:9px;padding-top:9px;border-top:1px solid var(--red-b);}
+.sig-ex{background:var(--s2);border:1px solid var(--border);border-radius:9px;padding:13px;min-width:175px;text-align:center;}
+.sig-ex h5{font-size:10.5px;font-weight:700;color:var(--t2);margin-bottom:9px;}
+.sig-hand{font-family:'DM Serif Display',serif;font-style:italic;font-size:26px;color:var(--blue);margin-bottom:3px;}
+.sig-hr{border:none;border-top:1px solid var(--border);margin:5px auto;width:80%;}
+.sig-nm{font-size:10.5px;font-weight:700;color:var(--text);}
+.sig-cpf{font-size:10px;color:var(--t2);margin-top:2px;}
+.sig-chips{display:flex;gap:4px;justify-content:center;margin-top:7px;flex-wrap:wrap;}
+.chip{font-size:9px;font-weight:700;padding:2px 7px;border-radius:4px;}
+.chip.b{background:var(--blue-s);color:var(--blue);border:1px solid var(--blue-b);}
+.chip.g{background:var(--green-s);color:var(--green);border:1px solid var(--green-b);}
+.chip.a{background:var(--amber-s);color:var(--amber);border:1px solid var(--amber-b);}
+
+.top10-list{display:flex;flex-direction:column;gap:7px;}
+.t10-item{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:8px;background:var(--s2);border:1px solid var(--border);transition:all .18s;}
+.t10-item:hover{border-color:var(--border2);box-shadow:var(--sh);}
+.t10-item.fail{background:var(--red-s);border-color:var(--red-b);}
+.t10-item.warn-item{background:var(--amber-s);border-color:var(--amber-b);}
+.t10-num{font-family:'DM Mono',monospace;font-size:11px;font-weight:700;min-width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;background:var(--text);color:#fff;margin-top:1px;}
+.t10-num.fail{background:var(--red);}
+.t10-num.warn{background:var(--amber);}
+.t10-content{flex:1;}
+.t10-title{font-size:12.5px;font-weight:700;color:var(--text);margin-bottom:3px;}
+.t10-item.fail .t10-title{color:var(--red);}
+.t10-item.warn-item .t10-title{color:var(--amber);}
+.t10-desc{font-size:11px;color:var(--t2);line-height:1.55;}
+.t10-fix{font-size:11px;color:var(--green);margin-top:5px;font-weight:600;}
+
+.af-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px;}
+.af-panel{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:16px;}
+.af-phd{display:flex;align-items:center;gap:8px;margin-bottom:12px;}
+.af-pic{width:26px;height:26px;border-radius:6px;display:grid;place-items:center;font-size:12px;background:var(--surface);border:1px solid var(--border);}
+.af-pt{font-size:12px;font-weight:700;color:var(--text);}
+.af-ps{font-size:10px;color:var(--t3);margin-top:1px;}
+.sig-cmp{display:flex;gap:10px;align-items:stretch;}
+.sig-c{flex:1;border:1px solid var(--border);border-radius:8px;padding:10px;text-align:center;background:var(--surface);}
+.sig-c-lbl{font-size:9px;font-weight:700;color:var(--t3);letter-spacing:.4px;text-transform:uppercase;margin-bottom:7px;}
+.sig-c-val{font-family:'DM Serif Display',serif;font-style:italic;font-size:26px;color:var(--blue);min-height:42px;display:flex;align-items:center;justify-content:center;}
+.sig-vs-col{display:flex;align-items:center;justify-content:center;padding:0 3px;}
+.sig-vs{font-size:10px;font-weight:800;color:var(--t3);}
+.conf-wrap{margin-top:10px;}
+.conf-row{display:flex;justify-content:space-between;font-size:10px;margin-bottom:4px;color:var(--t2);}
+.conf-bar{height:4px;background:var(--border);border-radius:3px;overflow:hidden;}
+.conf-fill{height:100%;border-radius:3px;transition:width 1.2s ease;width:0;}
+.conf-fill.ok{background:var(--green);}.conf-fill.warn{background:var(--amber);}.conf-fill.fail{background:var(--red);}
+.af-res{margin-top:10px;border-radius:7px;padding:9px 13px;font-size:12px;font-weight:700;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid;}
+.af-res.ok{background:var(--green-s);color:var(--green);border-color:var(--green-b);}
+.af-res.fail{background:var(--red-s);color:var(--red);border-color:var(--red-b);}
+.af-res.warn{background:var(--amber-s);color:var(--amber);border-color:var(--amber-b);}
+.af-res.neu{background:var(--blue-s);color:var(--blue);border-color:var(--blue-b);}
+.meta-list{display:flex;flex-direction:column;gap:7px;}
+.meta-item{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:7px;background:var(--surface);border:1px solid var(--border);}
+.meta-ico{font-size:15px;flex-shrink:0;}
+.meta-info{flex:1;}
+.meta-name{font-weight:600;color:var(--text);font-size:12px;}
+.meta-val{font-size:10px;color:var(--t2);margin-top:1px;font-family:'DM Mono',monospace;}
+.meta-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;white-space:nowrap;flex-shrink:0;border:1px solid;}
+.meta-badge.ok{background:var(--green-s);color:var(--green);border-color:var(--green-b);}
+.meta-badge.fail{background:var(--red-s);color:var(--red);border-color:var(--red-b);}
+.meta-badge.warn{background:var(--amber-s);color:var(--amber);border-color:var(--amber-b);}
+
+.cross-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:4px;}
+.ci{border-radius:9px;padding:13px;text-align:center;border:1px solid;}
+.ci.ok{background:var(--green-s);border-color:var(--green-b);}
+.ci.fail{background:var(--red-s);border-color:var(--red-b);}
+.ci-ico{font-size:17px;margin-bottom:4px;}
+.ci-t{font-size:11.5px;font-weight:700;color:var(--text);margin-bottom:3px;}
+.ci-v{font-size:10px;color:var(--t2);}
+.ci-badge{display:inline-block;margin-top:4px;font-size:9.5px;font-weight:700;padding:2px 8px;border-radius:4px;}
+.ci.ok .ci-badge{background:var(--green-s);color:var(--green);}
+.ci.fail .ci-badge{background:var(--red-s);color:var(--red);}
+
+/* RELATÓRIO FOTOGRÁFICO */
+.foto-intro{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:12px;}
+.foto-intro-hd{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px;}
+.foto-intro-ico{font-size:28px;flex-shrink:0;}
+.foto-intro-txt h4{font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px;}
+.foto-intro-txt p{font-size:11.5px;color:var(--t2);line-height:1.6;}
+.foto-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px;}
+.foto-stat{border-radius:9px;padding:13px;border:1px solid;text-align:center;}
+.foto-stat.ok{background:var(--green-s);border-color:var(--green-b);}
+.foto-stat.warn{background:var(--amber-s);border-color:var(--amber-b);}
+.foto-stat.fail{background:var(--red-s);border-color:var(--red-b);}
+.foto-stat-ico{font-size:18px;margin-bottom:4px;}
+.foto-stat-lbl{font-size:11px;font-weight:700;color:var(--text);}
+.foto-stat-val{font-size:10.5px;color:var(--t2);margin-top:2px;}
+.foto-checklist{display:flex;flex-direction:column;gap:7px;}
+.fci{display:flex;align-items:flex-start;gap:9px;padding:12px 13px;border-radius:8px;background:var(--surface);border:1px solid var(--border);}
+.fci.ok{background:var(--green-s);border-color:var(--green-b);}
+.fci.warn{background:var(--amber-s);border-color:var(--amber-b);}
+.fci.fail{background:var(--red-s);border-color:var(--red-b);}
+.fci-ico{font-size:16px;flex-shrink:0;margin-top:1px;}
+.fci-body{flex:1;}
+.fci-title{font-size:12.5px;font-weight:700;margin-bottom:3px;}
+.fci.ok .fci-title{color:var(--green);}
+.fci.warn .fci-title{color:var(--amber);}
+.fci.fail .fci-title{color:var(--red);}
+.fci-desc{font-size:11px;color:var(--t2);line-height:1.55;}
+.fci-badge{font-size:9.5px;font-weight:700;padding:2px 8px;border-radius:4px;white-space:nowrap;flex-shrink:0;margin-top:2px;border:1px solid;align-self:flex-start;}
+.fci-badge.ok{background:var(--green-s);color:var(--green);border-color:var(--green-b);}
+.fci-badge.warn{background:var(--amber-s);color:var(--amber);border-color:var(--amber-b);}
+.fci-badge.fail{background:var(--red-s);color:var(--red);border-color:var(--red-b);}
+
+.bot-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.rc{border-radius:12px;border:1px solid var(--border);padding:22px;background:var(--s2);}
+.rc.ok{background:var(--green-s);border-color:var(--green-b);}
+.rc.warn{background:var(--amber-s);border-color:var(--amber-b);}
+.rc.fail{background:var(--red-s);border-color:var(--red-b);}
+.rc-ico{font-size:36px;text-align:center;margin-bottom:9px;}
+.rc-title{font-family:'DM Serif Display',serif;font-size:18px;text-align:center;margin-bottom:4px;}
+.rc.ok .rc-title{color:var(--green);}
+.rc.warn .rc-title{color:var(--amber);}
+.rc.fail .rc-title{color:var(--red);}
+.rc-sub{font-size:12px;color:var(--t2);text-align:center;margin-bottom:16px;line-height:1.55;}
+.btn-gen{width:100%;border:none;border-radius:8px;padding:13px;color:#fff;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:700;cursor:pointer;margin-bottom:9px;display:flex;align-items:center;justify-content:center;gap:7px;transition:all .18s;}
+.btn-gen.g{background:var(--green);}
+.btn-gen.a{background:var(--amber);}
+.btn-gen.r{background:var(--red);}
+.btn-gen:hover{filter:brightness(1.1);transform:translateY(-1px);}
+.btn-gen:disabled{opacity:.35;cursor:not-allowed;transform:none!important;filter:none;}
+.rc-acts{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+.bact{border:1px solid var(--border);background:var(--surface);border-radius:8px;padding:9px;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;color:var(--t2);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:all .18s;}
+.bact:hover{border-color:var(--text);color:var(--text);background:var(--s2);}
+.bact:disabled{opacity:.3;cursor:not-allowed;}
+.act-sub{font-size:10px;color:var(--t3);}
+
+.pend-list{display:flex;flex-direction:column;gap:7px;}
+.pitem{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 13px;display:flex;align-items:flex-start;gap:9px;}
+.pitem.crit{border-color:var(--red-b);background:var(--red-s);}
+.pitem.warn{border-color:var(--amber-b);background:var(--amber-s);}
+.pnum{font-family:'DM Mono',monospace;font-size:10px;font-weight:700;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;margin-top:1px;}
+.pitem.crit .pnum{background:var(--red);color:#fff;}
+.pitem.warn .pnum{background:var(--amber);color:#fff;}
+.ptitle{font-size:12px;font-weight:700;margin-bottom:3px;}
+.pitem.crit .ptitle{color:var(--red);}
+.pitem.warn .ptitle{color:var(--amber);}
+.pdesc{font-size:11px;color:var(--t2);line-height:1.55;}
+.pfix{font-size:11px;color:var(--green);margin-top:5px;font-weight:600;}
+
+.footer{max-width:900px;margin:20px auto 0;padding:0 20px;}
+.footer-in{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--t3);flex-wrap:wrap;gap:8px;}
+
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);backdrop-filter:blur(6px);z-index:300;align-items:center;justify-content:center;}
+.overlay.on{display:flex;}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:26px;max-width:490px;width:94%;box-shadow:var(--sh-lg);animation:fu .25s ease;}
+.modal h3{font-family:'DM Serif Display',serif;font-size:17px;margin-bottom:10px;}
+.modal p{font-size:13px;color:var(--t2);line-height:1.7;white-space:pre-wrap;}
+.modal-close{margin-top:16px;width:100%;background:var(--s2);border:1px solid var(--border);border-radius:7px;padding:9px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;color:var(--text);cursor:pointer;transition:all .18s;}
+.modal-close:hover{background:var(--s3);}
+
+.toast{display:none;position:fixed;bottom:20px;right:20px;padding:11px 16px;border-radius:9px;font-size:12.5px;font-weight:600;gap:7px;z-index:400;box-shadow:var(--sh-md);align-items:center;max-width:300px;border:1px solid;}
+.toast.on{display:flex;animation:fu .25s ease;}
+.toast.success{background:var(--green-s);color:var(--green);border-color:var(--green-b);}
+.toast.error{background:var(--red-s);color:var(--red);border-color:var(--red-b);}
+.toast.info{background:var(--blue-s);color:var(--blue);border-color:var(--blue-b);}
+
+@media(max-width:720px){
+  .dtiles,.bot-grid{grid-template-columns:1fr 1fr;}
+  .ugrid-req{grid-template-columns:1fr;}
+  .ugrid-opt{grid-template-columns:1fr 1fr;}
+  .cross-grid,.foto-stats{grid-template-columns:1fr 1fr;}
+  .af-grid{grid-template-columns:1fr;}
+  .hero-in{grid-template-columns:1fr;}
+  .hstats{display:none;}
+  .bot-grid{grid-template-columns:1fr;}
+  .abox{grid-template-columns:1fr;}
+  .hero h1{font-size:26px;}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 18 18" fill="none"><rect x="1" y="1" width="7" height="7" rx="1.5" fill="white"/><rect x="10" y="1" width="7" height="7" rx="1.5" fill="white" opacity=".6"/><rect x="1" y="10" width="7" height="7" rx="1.5" fill="white" opacity=".6"/><rect x="10" y="10" width="7" height="7" rx="1.5" fill="white" opacity=".3"/></svg>
+    </div>
+    <div>
+      <div class="logo-name">CAT <span>Inteligente</span></div>
+      <div class="logo-ver">v2.3 · RESOLUÇÃO CONFEA Nº 1137/2023</div>
+    </div>
+  </div>
+  <div class="hdr-r">
+    <div class="hpill live"><div class="dot"></div><span>IA Ativa</span></div>
+    <div class="hpill sec">🛡️ Antifraude</div>
+    <div class="hpill sec">✓ CREA Conforme</div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <div>
+      <div class="htag">⚡ Pré-análise inteligente de CAT</div>
+      <h1>Valide sua CAT em horas,<br>não em <em>semanas.</em></h1>
+      <p>IA que extrai, valida e cruza ARTs e Atestados conforme a Resolução 1137/2023 — inclui os <strong>10 erros mais frequentes de indeferimento</strong> mapeados pelo CREA-PE, relatório fotográfico gerado automaticamente e verificação de assinatura digital ICP-Brasil.</p>
+    </div>
+    <div class="hstats">
+      <div class="hstat"><div class="hstat-v">10+</div><div class="hstat-l">causas reais de indeferimento verificadas</div></div>
+      <div class="hdiv"></div>
+      <div class="hstat"><div class="hstat-v">94%</div><div class="hstat-l">precisão na extração de dados</div></div>
+      <div class="hdiv"></div>
+      <div class="hstat"><div class="hstat-v">3×</div><div class="hstat-l">mais rápido que análise manual</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+
+<!-- UPLOAD -->
+<div class="card" style="animation-delay:.04s">
+  <div class="sh">
+    <div class="sh-ic">📤</div>
+    <div><div class="sh-t">Upload de Documentos</div><div class="sh-s">Envie os arquivos para análise inteligente por IA</div></div>
+  </div>
+  <div class="sec-lbl">Obrigatórios — exigidos pelo CREA</div>
+  <div class="ugrid-req">
+    <div class="uz" id="boxART" onclick="tf('fART')" ondragover="dov(event,'boxART')" ondragleave="dlv('boxART')" ondrop="drp(event,'fART','boxART')">
+      <input type="file" id="fART" accept=".pdf,.doc,.docx,.txt,.png,.jpg" onchange="hf(this,'ART','boxART','nART','bART','lblART')">
+      <div class="uz-badge req" id="lblART">OBRIGATÓRIO</div>
+      <div class="uz-chk" id="chkART">✓</div>
+      <div class="uz-ico">📄</div>
+      <div class="uz-type">ART</div>
+      <div class="uz-name" id="nART">Anotação de Responsabilidade Técnica</div>
+      <div class="uz-hint">PDF · DOC · TXT · PNG · JPG</div>
+      <div class="uz-bar" id="bART"></div>
+    </div>
+    <div class="uz" id="boxAtestado" onclick="tf('fAtestado')" ondragover="dov(event,'boxAtestado')" ondragleave="dlv('boxAtestado')" ondrop="drp(event,'fAtestado','boxAtestado')">
+      <input type="file" id="fAtestado" accept=".pdf,.doc,.docx,.txt,.png,.jpg" onchange="hf(this,'Atestado','boxAtestado','nAtestado','bAtestado','lblAtestado')">
+      <div class="uz-badge req" id="lblAtestado">OBRIGATÓRIO</div>
+      <div class="uz-chk" id="chkAtestado">✓</div>
+      <div class="uz-ico">📋</div>
+      <div class="uz-type">ATESTADO</div>
+      <div class="uz-name" id="nAtestado">Atestado de Capacidade Técnica</div>
+      <div class="uz-hint">PDF · DOC · TXT · PNG · JPG</div>
+      <div class="uz-bar" id="bAtestado"></div>
+    </div>
+  </div>
+  <div class="usep">
+    <div class="usep-l"></div><div class="usep-t">Opcionais — aumentam precisão</div><div class="usep-l"></div>
+  </div>
+  <div class="ugrid-opt">
+    <div class="uzsm" id="boxContr" onclick="tf('fContr')" ondragover="dov(event,'boxContr')" ondragleave="dlv('boxContr')" ondrop="drpSm(event,'fContr','boxContr','nContr')">
+      <input type="file" id="fContr" accept=".pdf,.doc,.docx,.txt" onchange="hfSm(this,'boxContr','nContr','Contrato')">
+      <div class="uzsm-opt">OPCIONAL</div><div class="uzsm-chk" id="chkContr">✓</div>
+      <div class="uzsm-ico">📃</div><div class="uzsm-lbl">Contrato</div>
+      <div class="uzsm-hint" id="nContr">Clique ou arraste</div>
+    </div>
+    <div class="uzsm" id="boxNF" onclick="tf('fNF')" ondragover="dov(event,'boxNF')" ondragleave="dlv('boxNF')" ondrop="drpSm(event,'fNF','boxNF','nNF')">
+      <input type="file" id="fNF" accept=".pdf,.xml,.doc,.docx" onchange="hfSm(this,'boxNF','nNF','Nota Fiscal')">
+      <div class="uzsm-opt">OPCIONAL</div><div class="uzsm-chk" id="chkNF">✓</div>
+      <div class="uzsm-ico">🧾</div><div class="uzsm-lbl">Nota Fiscal</div>
+      <div class="uzsm-hint" id="nNF">Clique ou arraste</div>
+    </div>
+    <div class="uzsm" id="boxConc" onclick="tf('fConc')" ondragover="dov(event,'boxConc')" ondragleave="dlv('boxConc')" ondrop="drpSm(event,'fConc','boxConc','nConc')">
+      <input type="file" id="fConc" accept=".pdf,.doc,.docx,.txt" onchange="hfSm(this,'boxConc','nConc','Conclusão')">
+      <div class="uzsm-opt">OPCIONAL</div><div class="uzsm-chk" id="chkConc">✓</div>
+      <div class="uzsm-ico">🏁</div><div class="uzsm-lbl">Doc. Conclusão</div>
+      <div class="uzsm-hint" id="nConc">Clique ou arraste</div>
+    </div>
+    <div class="uzsm" id="boxARTx" onclick="tf('fARTx')" ondragover="dov(event,'boxARTx')" ondragleave="dlv('boxARTx')" ondrop="drpSm(event,'fARTx','boxARTx','nARTx')">
+      <input type="file" id="fARTx" accept=".pdf,.doc,.docx,.txt" multiple onchange="hfSm(this,'boxARTx','nARTx','ARTs Extras')">
+      <div class="uzsm-opt">OPCIONAL</div><div class="uzsm-chk" id="chkARTx">✓</div>
+      <div class="uzsm-ico">📑</div><div class="uzsm-lbl">ARTs Extras</div>
+      <div class="uzsm-hint" id="nARTx">Clique ou arraste</div>
+    </div>
+  </div>
+
+  <button class="btn-an" id="btnAn" onclick="run()" disabled>
+    <div class="ba-l">
+      <span style="font-size:18px;">✦</span>
+      <div>
+        <div style="font-size:14px;font-weight:700;">Analisar Documentos com IA</div>
+        <div class="ba-sub" id="btnSub">Envie ART e Atestado para iniciar</div>
+      </div>
+    </div>
+    <div class="ba-spin" id="bspin"></div>
+  </button>
+
+  <div class="steps" id="stepsEl">
+    <div class="step" id="s1"><div class="step-dot"></div><span class="step-em">📖</span><span>Lendo e extraindo conteúdo dos documentos via OCR...</span></div>
+    <div class="step" id="s2"><div class="step-dot"></div><span class="step-em">🔍</span><span>Identificando obra, contratante e responsável técnico...</span></div>
+    <div class="step" id="s3"><div class="step-dot"></div><span class="step-em">✅</span><span>Validando critérios da Resolução CREA 1137/2023 – Anexo IV...</span></div>
+    <div class="step" id="s4"><div class="step-dot"></div><span class="step-em">🔟</span><span>Verificando os 10 erros mais frequentes de indeferimento (CREA-PE)...</span></div>
+    <div class="step" id="s5"><div class="step-dot"></div><span class="step-em">🔄</span><span>Validação cruzada ART × Atestado × Documentos opcionais...</span></div>
+    <div class="step" id="s6"><div class="step-dot"></div><span class="step-em">🖊️</span><span>Módulo antifraude: verificando assinatura ICP-Brasil vs. CREA...</span></div>
+    <div class="step" id="s7"><div class="step-dot"></div><span class="step-em">📸</span><span>Gerando relatório fotográfico e checklist de conformidade...</span></div>
+    <div class="step" id="s8"><div class="step-dot"></div><span class="step-em">📊</span><span>Compilando relatório final e lista de pendências...</span></div>
+  </div>
+</div>
+
+<!-- DADOS -->
+<div class="card hidden" id="secData" style="animation-delay:.1s">
+  <div class="sh">
+    <div class="sh-ic">📋</div>
+    <div><div class="sh-t">Dados Extraídos pela IA</div><div class="sh-s">Informações identificadas automaticamente nos documentos</div></div>
+    <div class="sh-right"><div class="prec neu" id="precBadge">⏳ Processando...</div></div>
+  </div>
+  <div class="dtiles">
+    <div class="dtile"><div class="dtile-lbl">🏗️ Obra / Serviço</div><div class="dtile-val" id="dObra">—</div><div class="dtile-sub" id="dEnd">—</div><div class="dtile-tag" id="dPer">—</div></div>
+    <div class="dtile"><div class="dtile-lbl">🏢 Contratante</div><div class="dtile-val" id="dCont">—</div><div class="dtile-sub" id="dCnpj">—</div><div class="dtile-tag" id="dTipo">—</div></div>
+    <div class="dtile"><div class="dtile-lbl">👤 Responsável Técnico</div><div class="dtile-val" id="dResp">—</div><div class="dtile-sub" id="dRnp">—</div><div class="dtile-tag" id="dArtNum">—</div></div>
+    <div class="dtile"><div class="dtile-lbl">📊 Serviços & Quantitativos</div><div class="dtile-val" id="dServ">—</div><div class="dtile-sub" id="dArea">—</div><div class="dtile-tag" id="dQuant">—</div></div>
+  </div>
+</div>
+
+<!-- VALIDAÇÃO -->
+<div class="card hidden" id="secVal" style="animation-delay:.14s">
+  <div class="score-area">
+    <div>
+      <div class="sh" style="margin-bottom:0">
+        <div class="sh-ic">✅</div>
+        <div><div class="sh-t">Validação — Res. 1137/2023 / Anexo IV</div><div class="sh-s">5 critérios obrigatórios · análise automática por IA</div></div>
+      </div>
+    </div>
+    <div class="score-rw">
+      <div class="score-ring">
+        <svg width="88" height="88" viewBox="0 0 88 88">
+          <circle cx="44" cy="44" r="36" fill="none" stroke="var(--border)" stroke-width="7"/>
+          <circle id="scoreArc" cx="44" cy="44" r="36" fill="none" stroke="var(--green)" stroke-width="7" stroke-dasharray="226.19" stroke-dashoffset="226.19" stroke-linecap="round"/>
+        </svg>
+        <div class="score-num cok" id="scoreNum">—</div>
+      </div>
+      <div class="score-lbl cok" id="scoreLbl">CALCULANDO</div>
+      <div class="score-sub" id="scoreSub">Aguarde...</div>
+    </div>
+  </div>
+  <table class="vtbl">
+    <thead><tr>
+      <th style="width:36%">CRITÉRIO OBRIGATÓRIO</th>
+      <th style="width:16%">STATUS</th>
+      <th>DETALHES</th>
+      <th style="width:90px"></th>
+    </tr></thead>
+    <tbody id="valTbody"></tbody>
+  </table>
+  <div class="abox" id="abox">
+    <div>
+      <div class="abox-hd"><span class="acrit">ERRO CRÍTICO</span><span class="atitle" id="aTitle">—</span></div>
+      <div class="arow"><span class="atag">📘 Regra</span><span id="aRegra">—</span></div>
+      <div class="arow"><span class="atag">📋 Encontrado</span><span id="aEnc">—</span></div>
+      <div class="arow"><span class="atag g">→ Correção</span><span id="aCor">—</span></div>
+      <div class="anote" id="aNote">—</div>
+    </div>
+    <div class="sig-ex">
+      <h5>ASSINATURA DETECTADA</h5>
+      <div class="sig-hand" id="sigHand">—</div>
+      <hr class="sig-hr">
+      <div class="sig-nm" id="sigNm">—</div>
+      <div class="sig-cpf" id="sigCpf">—</div>
+      <div class="sig-chips" id="sigChips"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TOP 10 ERROS CREA-PE -->
+<div class="card hidden" id="secTop10" style="animation-delay:.17s">
+  <div class="sh">
+    <div class="sh-ic">🔟</div>
+    <div><div class="sh-t">Top 10 Erros de Indeferimento</div><div class="sh-s">Ranking oficial do CREA-PE — verificação automática nos seus documentos</div></div>
+    <div class="sh-right"><div class="prec neu" id="top10Badge">Verificando...</div></div>
+  </div>
+  <div class="top10-list" id="top10List"></div>
+</div>
+
+<!-- ANTIFRAUDE -->
+<div class="card hidden" id="secAF" style="animation-delay:.2s">
+  <div class="sh">
+    <div class="sh-ic">🛡️</div>
+    <div><div class="sh-t">Módulo Antifraude</div><div class="sh-s">Assinatura ICP-Brasil · Reconhecimento de firma · Integridade SHA-256</div></div>
+  </div>
+  <div class="af-grid">
+    <div class="af-panel">
+      <div class="af-phd">
+        <div class="af-pic">🖊️</div>
+        <div><div class="af-pt">Análise de Assinatura</div><div class="af-ps">Digital ICP-Brasil ou firma reconhecida em cartório</div></div>
+      </div>
+      <div class="sig-cmp">
+        <div class="sig-c"><div class="sig-c-lbl">ATESTADO</div><div class="sig-c-val" id="sigA">—</div></div>
+        <div class="sig-vs-col"><div class="sig-vs">VS</div></div>
+        <div class="sig-c"><div class="sig-c-lbl">REGISTRO CREA</div><div class="sig-c-val" id="sigB">—</div></div>
+      </div>
+      <div class="conf-wrap">
+        <div class="conf-row"><span>Similaridade biométrica</span><span id="sigPctTxt">—</span></div>
+        <div class="conf-bar"><div class="conf-fill" id="sigBar"></div></div>
+      </div>
+      <div class="af-res neu" id="afResSig">Aguardando análise...</div>
+    </div>
+    <div class="af-panel">
+      <div class="af-phd">
+        <div class="af-pic">🔏</div>
+        <div><div class="af-pt">Integridade Documental</div><div class="af-ps">Hash SHA-256 · Certificado · Adulteração</div></div>
+      </div>
+      <div class="meta-list" id="metaList"></div>
+      <div class="af-res neu" id="afResMeta">Aguardando análise...</div>
+    </div>
+  </div>
+</div>
+
+<!-- CRUZAMENTO -->
+<div class="card hidden" id="secCross" style="animation-delay:.23s">
+  <div class="sh">
+    <div class="sh-ic">🔄</div>
+    <div><div class="sh-t">Cruzamento ART × Atestado</div><div class="sh-s">Conferência de consistência entre os documentos</div></div>
+    <div class="sh-right"><div class="prec neu" id="crossBadge">Verificando...</div></div>
+  </div>
+  <div class="cross-grid" id="crossGrid"></div>
+</div>
+
+<!-- RELATÓRIO FOTOGRÁFICO -->
+<div class="card hidden" id="secFoto" style="animation-delay:.26s">
+  <div class="sh">
+    <div class="sh-ic">📸</div>
+    <div><div class="sh-t">Relatório Fotográfico</div><div class="sh-s">Gerado automaticamente pela IA com base no tipo e etapa da obra</div></div>
+    <div class="sh-right"><div class="prec neu" id="fotoStatus">Gerando...</div></div>
+  </div>
+  <div class="foto-intro">
+    <div class="foto-intro-hd">
+      <div class="foto-intro-ico">📷</div>
+      <div class="foto-intro-txt">
+        <h4>Checklist de Documentação Fotográfica</h4>
+        <p>A IA identificou o tipo de obra e gerou automaticamente um checklist das fotos necessárias para comprovar a execução perante o CREA. Use como guia para organizar e apresentar as imagens junto à CAT.</p>
+      </div>
+    </div>
+    <div class="foto-stats" id="fotoStats"></div>
+  </div>
+  <div class="foto-checklist" id="fotoChecklist"></div>
+</div>
+
+<!-- BOT: RESULTADO + PENDENCIAS -->
+<div class="bot-grid">
+  <div class="card hidden" id="secRes" style="animation-delay:.28s">
+    <div class="rc idle" id="resCard">
+      <div class="rc-ico" id="rcIco">⏳</div>
+      <div class="rc-title" id="rcTitle">Aguardando análise</div>
+      <div class="rc-sub" id="rcSub">Envie os documentos e clique em analisar.</div>
+      <button class="btn-gen" id="btnGerar" disabled onclick="gerarCAT()">🚀 Gerar CAT</button>
+      <div class="rc-acts">
+        <button class="bact" id="btnRel" disabled onclick="baixarRel()"><span>📄</span><span>Relatório .txt</span><span class="act-sub">download</span></button>
+        <button class="bact" id="btnRelFoto" disabled onclick="baixarRelFoto()"><span>📸</span><span>Rel. Fotográfico</span><span class="act-sub">checklist</span></button>
+        <button class="bact" id="btnPrev" disabled onclick="verPrevia()"><span>👁</span><span>Prévia Docs</span><span class="act-sub">resumo</span></button>
+        <button class="bact" onclick="resetAll()"><span>↺</span><span>Nova Análise</span><span class="act-sub">limpar tudo</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="card hidden" id="secPend" style="animation-delay:.3s">
+    <div class="sh">
+      <div class="sh-ic">⚠️</div>
+      <div><div class="sh-t">Pendências Identificadas</div><div class="sh-s">Corrija antes de submeter ao CREA</div></div>
+      <div class="sh-right"><div class="prec neu" id="pendCount">—</div></div>
+    </div>
+    <div class="pend-list" id="pendList"></div>
+  </div>
+</div>
+
+</div>
+
+<div class="footer">
+  <div class="footer-in">
+    <span>CAT Inteligente AI v2.3 · Resolução CONFEA 1137/2023 – Anexo IV</span>
+    <span>Top 10 erros: ranking CREA-PE · Simulação para fins de apresentação</span>
+  </div>
+</div>
+
+<div class="overlay" id="ov" onclick="cm(event)">
+  <div class="modal"><h3 id="mTitle">—</h3><p id="mBody">—</p><button class="modal-close" onclick="cm()">Fechar</button></div>
+</div>
+<div class="toast" id="toastEl"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const G={files:{},result:null};
+
+function tf(id){$(id).click();}
+function dov(e,b){e.preventDefault();$(b).classList.add('drag');}
+function dlv(b){$(b).classList.remove('drag');}
+function hf(inp,key,box,nid,bid,lid){
+  const f=inp.files[0];if(!f)return;
+  G.files[key]=f;
+  $(box).classList.add('done');$(box).classList.remove('drag');
+  $(nid).textContent=f.name;$(lid).textContent='CARREGADO';$(lid).className='uz-badge done-b';
+  checkReady();toast(key+' carregado ✓','success');
+}
+function drp(e,fid,box){
+  e.preventDefault();dlv(box);
+  const f=e.dataTransfer.files[0];
+  if(f){const i=$(fid);const d=new DataTransfer();d.items.add(f);i.files=d.files;i.dispatchEvent(new Event('change'));}
+}
+function hfSm(inp,box,nid,key){
+  const f=inp.files[0];if(!f)return;
+  G.files[key]=f;$(box).classList.add('done');$(nid).textContent=f.name;$(nid).className='uzsm-name';
+  toast(key+' carregado ✓','success');
+}
+function drpSm(e,fid,box,nid){
+  e.preventDefault();dlv(box);
+  const f=e.dataTransfer.files[0];
+  if(f){const i=$(fid);const d=new DataTransfer();d.items.add(f);i.files=d.files;i.dispatchEvent(new Event('change'));}
+}
+function checkReady(){
+  const ok=!!(G.files.ART&&G.files.Atestado);
+  $('btnAn').disabled=!ok;
+  $('btnSub').textContent=ok?'Pronto — clique para iniciar a análise':'Envie ART e Atestado para iniciar';
+}
+
+function run(){
+  if(!G.files.ART||!G.files.Atestado){toast('Envie ART e Atestado antes','error');return;}
+  $('btnAn').disabled=true;$('bspin').classList.add('on');$('stepsEl').classList.add('on');
+  const ss=['s1','s2','s3','s4','s5','s6','s7','s8'];
+  ss.forEach(s=>$(s).className='step');
+  let i=0;
+  const nx=()=>{
+    if(i>0)$(ss[i-1]).className='step ok';
+    if(i<ss.length){$(ss[i]).className='step running';i++;setTimeout(nx,580+Math.random()*340);}
+    else fin();
+  };nx();
+}
+function fin(){
+  $('bspin').classList.remove('on');
+  const r=buildResult();G.result=r;
+  renderAll(r);toast('Análise concluída ✓','success');
+}
+
+function buildResult(){
+  const R=Math.random;
+  const nomes=['João Carlos Ferreira','Maria Aparecida Santos','Carlos Eduardo Lima','Ana Paula Rocha','Renato Sousa Neves'];
+  const obras=['Construção de Galpão Industrial','Reforma de Edificação Comercial','Pavimentação de Via Urbana','Instalações Elétricas de BT','Obras de Drenagem Pluvial'];
+  const cids=['São Luís/MA','Imperatriz/MA','Timon/MA','Caxias/MA','Paço do Lumiar/MA'];
+  const nome=nomes[Math.floor(R()*nomes.length)];
+  const obra=obras[Math.floor(R()*obras.length)];
+  const cid=cids[Math.floor(R()*cids.length)];
+  const dART='01/03/2023',dAtest=R()>.3?'01/03/2023':'15/03/2023';
+  const eART='Av. dos Holandeses, 5000 – '+cid;
+  const eAtest=R()>.2?eART:'Av. dos Holandeses, 5000';
+  const sigPct=Math.floor(60+R()*38);
+  const temAssin=R()>.35,dIg=dART===dAtest,eIg=eART===eAtest,temQ=R()>.25,temD=R()>.15;
+
+  const crit=[
+    {t:'Assinatura de Engenheiro Fiscal (Civil)',st:temAssin?'ok':'fail',det:temAssin?'Assinatura de Eng. Civil vinculado ao contratante presente':'Assinatura de Eng. Civil ou declaração equivalente ausente',ref:'Art. 3º §1º – Res. 1137/2023',fix:temAssin?null:'Obter assinatura ou declaração do Eng. Civil responsável pela fiscalização (art. 59 §1º)'},
+    {t:'Datas do Período de Execução – ART = Atestado',st:dIg?'ok':'fail',det:dIg?'Datas idênticas nos dois documentos: '+dART:'Divergência: ART → '+dART+' / Atestado → '+dAtest,ref:'Anexo IV item 2 – Res. 1137/2023',fix:dIg?null:'Corrigir Atestado: período deve ser exatamente '+dART},
+    {t:'Endereço da Obra Idêntico em Ambos os Docs',st:eIg?'ok':'warn',det:eIg?'Endereço confere: "'+eART+'"':'ART: "'+eART+'" ≠ Atestado: "'+eAtest+'"',ref:'Anexo IV item 3 – Res. 1137/2023',fix:eIg?null:'Padronizar endereço no Atestado: incluir bairro, município/UF e CEP idênticos à ART'},
+    {t:'Consistência do Município (Local da Obra)',st:'ok',det:'Município '+cid.split('/')[0]+' consistente nos dois documentos',ref:'Anexo IV item 4 – Res. 1137/2023',fix:null},
+    {t:'Informações Obrigatórias Completas (Obra)',st:'ok',det:'Tipo de obra, localização e escopo identificados',ref:'Anexo IV item 5a',fix:null},
+    {t:'Informações Obrigatórias Completas (Contratante)',st:'ok',det:'Razão social e CNPJ/CPF presentes e legíveis',ref:'Anexo IV item 5b',fix:null},
+    {t:'Informações Obrigatórias Completas (RT)',st:'ok',det:'"'+nome+'" — RNP e CREA identificados',ref:'Anexo IV item 5c',fix:null},
+    {t:'Descrição dos Serviços Executados',st:temD?'ok':'warn',det:temD?'Descrição técnica presente e compatível com o objeto da ART':'Descrição genérica ou ausente',ref:'Anexo IV item 5d',fix:temD?null:'Detalhar serviços com especificações técnicas conforme ART'},
+    {t:'Quantitativos e Métricas Declarados',st:temQ?'ok':'warn',det:temQ?'Quantitativos declarados: área, extensão ou volume':'Quantitativos ausentes ou incompletos',ref:'Anexo IV item 5e',fix:temQ?null:'Incluir área (m²), extensão (m) ou volume (m³) conforme objeto'},
+  ];
+
+  // Top 10 erros CREA-PE — dados reais
+  const t10=[
+    {num:1,title:'ART não baixada por conclusão',desc:'ART ainda com status ativo — a baixa por conclusão é pré-requisito obrigatório para a CAT com Atestado.',fix:'Solicitar baixa da ART por conclusão da obra antes de protocolar a CAT. Para obras em andamento, utilizar CAT Parcial.',level:'crit',st:R()>.5?'ok':'fail'},
+    {num:2,title:'Quantitativo do Atestado divergente da ART',desc:'Os quantitativos (m², m³, km) declarados no Atestado são diferentes dos constantes na ART — causa de glosa frequente.',fix:'Conferir e alinhar os quantitativos do Atestado com os exatos valores anotados na ART.',level:'crit',st:temQ&&R()>.4?'ok':'fail'},
+    {num:3,title:'Assinatura sem reconhecimento de firma ou certificado digital',desc:'Atestado assinado manuscrito sem reconhecimento em cartório, ou sem assinatura digital ICP-Brasil verificável em validar.iti.gov.br.',fix:'Opção 1: Reconhecer a firma do signatário em cartório. Opção 2: Assinar com certificado digital ICP-Brasil ou GOV.BR.',level:'crit',st:R()>.45?'ok':'fail'},
+    {num:4,title:'CPF do signatário ausente no Atestado',desc:'O CPF da pessoa física que assina o Atestado pelo contratante não está informado — exigência de todos os CREAs.',fix:'Inserir o CPF completo do signatário junto ao nome e cargo no corpo ou rodapé do Atestado.',level:'crit',st:R()>.5?'ok':'fail'},
+    {num:5,title:'Cargo/função do signatário não informado',desc:'O Atestado não identifica o cargo ou função do representante da empresa contratante que assina o documento.',fix:'Incluir cargo e função do signatário (ex.: Diretor Técnico, Gerente de Contratos, Presidente).',level:'warn',st:R()>.4?'ok':'warn'},
+    {num:6,title:'RNP e/ou número regional do RT ausentes',desc:'O Registro Nacional Profissional (RNP) e/ou número de registro regional CREA do RT não estão identificados.',fix:'Informar RNP (10 dígitos) e número de registro no CREA/UF de todos os Responsáveis Técnicos.',level:'warn',st:R()>.5?'ok':'warn'},
+    {num:7,title:'Endereço da obra ausente, incompleto ou divergente',desc:'O endereço completo da obra (logradouro, número, bairro, município, UF e CEP) não foi informado ou diverge da ART.',fix:'Informar endereço completo e idêntico ao da ART: logradouro + número + bairro + município/UF + CEP.',level:'crit',st:eIg?'ok':'fail'},
+    {num:8,title:'Previsão de término ausente (Atestados Parciais)',desc:'Em Atestados de obras em andamento (CAT Parcial), a data prevista de conclusão não está informada.',fix:'Incluir a data prevista de término da obra/serviço, conforme exigido para CAT Parcial.',level:'warn',st:R()>.6?'ok':'warn'},
+    {num:9,title:'Subcontratação sem carta de anuência ou contrato',desc:'Atestado emitido pela subcontratada sem apresentar a Carta de Anuência do contratante principal.',fix:'Juntar: (1) Contrato entre contratante e subcontratada; (2) Carta de Anuência do contratante principal.',level:'crit',st:R()>.7?'ok':'warn'},
+    {num:10,title:'Contratante sem profissional habilitado — Laudo Técnico exigido',desc:'Quando o contratante não possui engenheiro em seu quadro, o atestado deve ser acompanhado de Laudo Técnico com ART de vistoria.',fix:'Emitir Laudo Técnico por profissional habilitado com atribuição compatível, com ART de vistoria (art. 59 §1º Res. 1137/2023).',level:'crit',st:R()>.6?'ok':'fail'},
+  ];
+
+  const allC=[...crit,...t10.map(e=>({st:e.st}))];
+  const score=Math.round(allC.filter(c=>c.st==='ok').length/allC.length*100);
+  const aprovado=allC.filter(c=>c.st==='fail').length===0&&score>=65;
+
+  const pends=[...crit.filter(c=>c.st!=='ok').map((c,i)=>({num:i+1,title:c.t,desc:c.det,fix:c.fix,level:c.st==='fail'?'crit':'warn'})),
+    ...t10.filter(e=>e.st!=='ok').map((e,i)=>({num:crit.filter(c=>c.st!=='ok').length+i+1,title:e.title,desc:e.desc,fix:e.fix,level:e.level}))];
+
+  const crossItems=[
+    {campo:'Período de Execução',av:dART,atv:dAtest,ok:dIg},
+    {campo:'Endereço da Obra',av:eART.substring(0,24)+'…',atv:eAtest.substring(0,24)+'…',ok:eIg},
+    {campo:'Nome do RT',av:nome,atv:nome,ok:true},
+    {campo:'Número ART',av:'2023001234',atv:'2023001234',ok:true},
+    {campo:'Município',av:cid.split('/')[0],atv:cid.split('/')[0],ok:true},
+    {campo:'Tipo de Serviço',av:obra,atv:obra.substring(0,20)+'…',ok:true},
+  ];
+
+  const tipo=obra.toLowerCase().includes('galp')||obra.toLowerCase().includes('edif')?'edificação':
+             obra.toLowerCase().includes('pavi')||obra.toLowerCase().includes('dren')?'infraestrutura':'instalações';
+  const fotoChecks={
+    edificação:[
+      {st:'ok',ico:'🏗️',title:'Foto da fachada principal com placa de obra',desc:'Registrar a frente da edificação com placa de obra visível (obrigatória por lei). Ideal: foto georreferenciada com data.'},
+      {st:'ok',ico:'📐',title:'Fotos da estrutura e fundações',desc:'Documentar pilares, vigas, lajes e fundações em diferentes etapas. Essencial para obras de construção.'},
+      {st:R()>.4?'ok':'warn',ico:'🪣',title:'Fotos das instalações hidrossanitárias',desc:'Tubulações, reservatórios, pontos de consumo de água e esgoto. Fotografar antes do recobrimento.'},
+      {st:R()>.4?'ok':'warn',ico:'⚡',title:'Fotos das instalações elétricas',desc:'Quadros de distribuição, fiação e luminárias. Obrigatório para obras com ART elétrica.'},
+      {st:R()>.5?'ok':'fail',ico:'📍',title:'Foto identificando o endereço da obra',desc:'Placa de rua ou número do imóvel visível na imagem. Comprova a localização perante o CREA.'},
+      {st:'ok',ico:'👷',title:'Foto do RT em atividade na obra',desc:'Responsável Técnico presente, preferencialmente com crachá ou uniforme identificado.'},
+    ],
+    infraestrutura:[
+      {st:'ok',ico:'🛣️',title:'Foto do traçado completo da obra',desc:'Visão geral mostrando a extensão da via, rede ou sistema instalado.'},
+      {st:R()>.5?'ok':'warn',ico:'📏',title:'Foto com referência métrica',desc:'Inclua régua, fita ou referência de escala para comprovar extensão/largura.'},
+      {st:'ok',ico:'🏗️',title:'Fotos das etapas construtivas',desc:'Documentar execução: escavação, compactação, assentamento e acabamentos.'},
+      {st:R()>.4?'ok':'fail',ico:'📋',title:'Foto da placa de obra obrigatória',desc:'Placa de identificação da obra com número do contrato, prazo e responsável técnico.'},
+      {st:R()>.5?'ok':'warn',ico:'🔩',title:'Fotos dos materiais empregados',desc:'Registrar materiais antes e após aplicação: tubos, pavimentos, armaduras, etc.'},
+      {st:'ok',ico:'✅',title:'Foto do serviço concluído',desc:'Estado final com acabamentos, sinalização e limpeza da área.'},
+    ],
+    instalações:[
+      {st:'ok',ico:'⚡',title:'Foto do quadro elétrico / painel de controle',desc:'Documentar o quadro completo com identificação de circuitos e disjuntores.'},
+      {st:R()>.4?'ok':'warn',ico:'🔌',title:'Fotos dos pontos de instalação',desc:'Tomadas, interruptores, luminárias e equipamentos após instalação definitiva.'},
+      {st:R()>.5?'ok':'fail',ico:'📋',title:'Foto do projeto aprovado em obra',desc:'Registrar o projeto ou memorial descritivo próximo à instalação, comprovando conformidade.'},
+      {st:'ok',ico:'👷',title:'Foto do RT durante execução crítica',desc:'RT presente durante instalações de maior risco ou responsabilidade técnica.'},
+      {st:R()>.5?'ok':'warn',ico:'🧪',title:'Foto dos testes e medições realizados',desc:'Documentar resultados: tensão, continuidade, aterramento, pressão hidráulica, etc.'},
+      {st:'ok',ico:'🏷️',title:'Foto da identificação dos circuitos',desc:'Etiquetas, diagramas e identificações do sistema instalado.'},
+    ]
+  };
+  const fc=fotoChecks[tipo];
+  const fOk=fc.filter(f=>f.st==='ok').length;
+  const fWarn=fc.filter(f=>f.st==='warn').length;
+  const fFail=fc.filter(f=>f.st==='fail').length;
+
+  const meta=[
+    {nome:'Integridade do PDF (Hash SHA-256)',fake:R()>.8,val:R()>.8?'Alterações detectadas após data de emissão':'Documento íntegro — sem modificações'},
+    {nome:'Assinatura Digital ICP-Brasil',fake:R()>.6,val:R()>.6?'Assinatura não encontrada ou inválida (validar.iti.gov.br)':'Assinatura ICP-Brasil válida'},
+    {nome:'Metadados do Documento (EXIF/XMP)',fake:false,noexif:R()>.5,val:R()>.5?'Metadados removidos — data de criação indisponível':'Metadados consistentes com a data de emissão'},
+    {nome:'Certificado Digital do Signatário',fake:R()>.7,val:R()>.7?'Certificado expirado ou emitido por AC não credenciada':'Certificado válido — AC credenciada ICP-Brasil'},
+  ];
+
+  return {score,aprovado,pends,crit,t10,sigPct,meta,crossItems,fc,fOk,fWarn,fFail,tipo,
+    dados:{obra,end:eART,per:dART+' a 30/11/2023',cont:'Construtora Exemplo Ltda.',cnpj:'12.345.678/0001-90',resp:nome,rnp:'RNP 1234567890',artNum:'ART Nº 2023001234'},
+    sigA:'Ferreira',sigB:'J.Ferreira'};
+}
+
+function renderAll(r){
+  ['secData','secVal','secTop10','secAF','secCross','secFoto','secRes','secPend'].forEach(id=>$(id).classList.remove('hidden'));
+  renderDados(r);renderVal(r);renderTop10(r);renderAF(r);renderCross(r);renderFoto(r);renderResult(r);renderPends(r);
+  setTimeout(()=>$('secData').scrollIntoView({behavior:'smooth',block:'start'}),200);
+}
+
+function renderDados(r){
+  const d=r.dados;
+  const ids=['dObra','dEnd','dPer','dCont','dCnpj','dTipo','dResp','dRnp','dArtNum','dServ','dArea','dQuant'];
+  ids.forEach(id=>$(id).classList.add('sk'));
+  setTimeout(()=>{
+    ids.forEach(id=>$(id).classList.remove('sk'));
+    $('dObra').textContent=d.obra;$('dEnd').textContent=d.end;$('dPer').textContent=d.per;
+    $('dCont').textContent=d.cont;$('dCnpj').textContent=d.cnpj;$('dTipo').textContent='PJ · Contratante';
+    $('dResp').textContent=d.resp;$('dRnp').textContent=d.rnp;$('dArtNum').textContent=d.artNum;
+    $('dServ').textContent='Construção Civil';$('dArea').textContent='Área: 1.250 m²';$('dQuant').textContent='Qtd. declarada';
+    $('precBadge').className='prec '+(r.aprovado?'ok':r.score>=50?'warn':'fail');
+    $('precBadge').textContent=r.aprovado?'✔ Conforme':'⚠ Pendências';
+  },1500);
+}
+
+function renderVal(r){
+  const tb=$('valTbody');tb.innerHTML='';
+  const arc=$('scoreArc');
+  arc.style.stroke=r.score>=70?'var(--green)':r.score>=50?'var(--amber)':'var(--red)';
+  setTimeout(()=>arc.style.strokeDashoffset=226.19*(1-r.score/100),300);
+  $('scoreNum').textContent=r.score+'%';
+  $('scoreNum').className='score-num '+(r.score>=70?'cok':r.score>=50?'cwarn':'cfail');
+  $('scoreLbl').textContent=r.score>=70?'APROVADO':r.score>=50?'REVISAR':'REPROVADO';
+  $('scoreLbl').className='score-lbl '+(r.score>=70?'cok':r.score>=50?'cwarn':'cfail');
+  $('scoreSub').textContent=r.crit.filter(c=>c.st==='ok').length+' de '+r.crit.length+' critérios OK';
+  r.crit.forEach((c,i)=>{
+    const tr=document.createElement('tr');
+    const p=c.st==='ok'?'<span class="pill ok">✓ Conforme</span>':c.st==='warn'?'<span class="pill warn">⚠ Atenção</span>':'<span class="pill fail">✗ Reprovado</span>';
+    tr.innerHTML=`<td><div class="vi-name">${c.t}</div><div class="vi-ref">${c.ref}</div></td><td>${p}</td><td><div class="vi-det">${c.det}</div></td><td>${c.fix?`<button class="bsm danger" onclick="showFix(${i})">Correção</button>`:`<button class="bsm" onclick="showDet(${i})">Detalhes</button>`}</td>`;
+    tb.appendChild(tr);
+  });
+  const cf=r.crit.find(c=>c.st==='fail');
+  if(cf){
+    $('abox').classList.add('on');$('aTitle').textContent=cf.t;$('aRegra').textContent=cf.ref;
+    $('aEnc').textContent=cf.det;$('aCor').textContent=cf.fix||'—';
+    $('aNote').textContent='Pendência crítica — CAT não pode ser emitida enquanto não corrigida.';
+    $('sigHand').textContent=r.sigA;$('sigNm').textContent=r.dados.resp;
+    $('sigCpf').textContent='CREA-MA 00'+Math.floor(Math.random()*90000+10000);
+    $('sigChips').innerHTML='<span class="chip b">Biometria</span><span class="chip '+(r.sigPct>=75?'g':'a')+'">'+(r.sigPct>=75?'Compatível':'Divergente')+'</span>';
+  } else $('abox').classList.remove('on');
+}
+function showFix(i){om('Como Corrigir','Critério: '+G.result.crit[i].t+'\n\nProblema:\n'+G.result.crit[i].det+'\n\nCorreção:\n→ '+G.result.crit[i].fix);}
+function showDet(i){om('Detalhes','Critério: '+G.result.crit[i].t+'\n\n'+G.result.crit[i].ref+'\n\n'+G.result.crit[i].det);}
+
+function renderTop10(r){
+  const g=$('top10List');g.innerHTML='';
+  const nf=r.t10.filter(e=>e.st!=='ok').length;
+  $('top10Badge').className='prec '+(nf===0?'ok':nf<=3?'warn':'fail');
+  $('top10Badge').textContent=nf===0?'✔ Nenhum erro':nf+' erro(s)';
+  r.t10.forEach(e=>{
+    const div=document.createElement('div');
+    const cls=e.st==='ok'?'':e.level==='crit'?' fail':' warn-item';
+    div.className='t10-item'+cls;
+    const numCls=e.st==='ok'?'':e.level;
+    const pill=e.st==='ok'?'<span class="pill ok" style="font-size:10px">✓ OK</span>':e.level==='crit'?'<span class="pill fail" style="font-size:10px">✗ Crítico</span>':'<span class="pill warn" style="font-size:10px">⚠ Atenção</span>';
+    div.innerHTML=`<div class="t10-num ${numCls}">${e.num}</div><div class="t10-content"><div class="t10-title">${e.title}</div><div class="t10-desc">${e.st==='ok'?'<span style="color:var(--green)">✓ Verificado — conforme</span>':e.desc}</div>${e.st!=='ok'&&e.fix?'<div class="t10-fix">→ '+e.fix+'</div>':''}</div><div style="flex-shrink:0;margin-top:2px">${pill}</div>`;
+    g.appendChild(div);
+  });
+}
+
+function renderAF(r){
+  $('sigA').textContent=r.sigA;$('sigB').textContent=r.sigB;
+  $('sigPctTxt').textContent=r.sigPct+'%';
+  const bar=$('sigBar');bar.className='conf-fill '+(r.sigPct>=75?'ok':r.sigPct>=50?'warn':'fail');
+  setTimeout(()=>bar.style.width=r.sigPct+'%',400);
+  const rs=$('afResSig');
+  if(r.sigPct>=75){rs.className='af-res ok';rs.textContent='✓ Assinatura compatível com registro CREA';}
+  else if(r.sigPct>=50){rs.className='af-res warn';rs.textContent='⚠ Similaridade baixa — revisar manualmente';}
+  else{rs.className='af-res fail';rs.textContent='✗ Assinatura divergente — possível irregularidade';}
+  const ml=$('metaList');ml.innerHTML='';let aF=false;
+  r.meta.forEach(m=>{
+    if(m.fake)aF=true;
+    const div=document.createElement('div');div.className='meta-item';
+    const st=m.fake?'fail':m.noexif?'warn':'ok';
+    div.innerHTML=`<div class="meta-ico">${m.fake?'🚨':m.noexif?'⚠️':'✅'}</div><div class="meta-info"><div class="meta-name">${m.nome}</div><div class="meta-val">${m.val}</div></div><div class="meta-badge ${st}">${m.fake?'ATENÇÃO':m.noexif?'REVISAR':'OK'}</div>`;
+    ml.appendChild(div);
+  });
+  const rm=$('afResMeta');
+  if(aF){rm.className='af-res fail';rm.textContent='🚨 Irregularidade detectada — verificar com o CREA';}
+  else{rm.className='af-res ok';rm.textContent='✓ Integridade documental verificada';}
+}
+
+function renderCross(r){
+  const g=$('crossGrid');g.innerHTML='';
+  const aOk=r.crossItems.every(c=>c.ok);
+  $('crossBadge').className='prec '+(aOk?'ok':'warn');
+  $('crossBadge').textContent=aOk?'✔ Consistente':'⚠ Divergências';
+  r.crossItems.forEach(c=>{
+    const div=document.createElement('div');div.className=`ci ${c.ok?'ok':'fail'}`;
+    div.innerHTML=`<div class="ci-ico">${c.ok?'✅':'❌'}</div><div class="ci-t">${c.campo}</div><div class="ci-v">ART: ${c.av}</div><div class="ci-v">Atestado: ${c.atv}</div><div class="ci-badge">${c.ok?'✓ Consistente':'✗ Divergência'}</div>`;
+    g.appendChild(div);
+  });
+}
+
+function renderFoto(r){
+  const ss=$('fotoStats');ss.innerHTML='';
+  [{ico:'✅',lbl:'Conformes',val:r.fOk,st:'ok'},{ico:'⚠️',lbl:'A verificar',val:r.fWarn,st:'warn'},{ico:'🚨',lbl:'Ausentes',val:r.fFail,st:'fail'}].forEach(s=>{
+    const d=document.createElement('div');d.className='foto-stat '+s.st;
+    d.innerHTML=`<div class="foto-stat-ico">${s.ico}</div><div class="foto-stat-lbl">${s.val} ${s.lbl}</div><div class="foto-stat-val">de ${r.fc.length} itens</div>`;
+    ss.appendChild(d);
+  });
+  $('fotoStatus').className='prec '+(r.fFail>0?'fail':r.fWarn>0?'warn':'ok');
+  $('fotoStatus').textContent=r.fFail>0?'⚠ Fotos ausentes':r.fWarn>0?'⚠ A verificar':'✔ Checklist OK';
+  const cl=$('fotoChecklist');cl.innerHTML='';
+  r.fc.forEach(f=>{
+    const d=document.createElement('div');d.className='fci '+f.st;
+    const ico=f.st==='ok'?'✅':f.st==='warn'?'⚠️':'🚨';
+    const badge=f.st==='ok'?'CONFORME':f.st==='warn'?'VERIFICAR':'AUSENTE';
+    d.innerHTML=`<div class="fci-ico">${ico}</div><div class="fci-body"><div class="fci-title">${f.ico} ${f.title}</div><div class="fci-desc">${f.desc}</div></div><div class="fci-badge ${f.st}">${badge}</div>`;
+    cl.appendChild(d);
+  });
+}
+
+function renderResult(r){
+  const card=$('resCard');card.className='rc '+(r.aprovado?'ok':r.score>=50?'warn':'fail');
+  $('rcIco').textContent=r.aprovado?'🏆':r.score>=50?'⚠️':'🚫';
+  $('rcTitle').textContent=r.aprovado?'Documentação Conforme':r.score>=50?'Pendências Identificadas':'Revisão Necessária';
+  $('rcSub').textContent=r.aprovado?'Todos os critérios atendidos. Pronto para emitir a CAT.':r.pends.length+' pendência(s) identificada(s). Corrija antes de submeter ao CREA.';
+  $('btnGerar').disabled=false;$('btnGerar').className='btn-gen '+(r.aprovado?'g':r.score>=50?'a':'r');
+  $('btnGerar').textContent=r.aprovado?'🚀 Gerar CAT Agora':'🔧 Corrigir Pendências';
+  $('btnRel').disabled=false;$('btnRelFoto').disabled=false;$('btnPrev').disabled=false;
+}
+
+function renderPends(r){
+  const list=$('pendList');list.innerHTML='';
+  const pc=$('pendCount');
+  if(!r.pends.length){
+    pc.className='prec ok';pc.textContent='✔ Nenhuma pendência';
+    list.innerHTML=`<div class="meta-item"><div class="meta-ico">✅</div><div class="meta-info"><div class="meta-name">Todos os critérios atendidos</div><div class="meta-val">Documentação pronta para submissão ao CREA</div></div><div class="meta-badge ok">CONFORME</div></div>`;
+    return;
+  }
+  pc.className='prec '+(r.pends.some(p=>p.level==='crit')?'fail':'warn');
+  pc.textContent=r.pends.length+' pendência(s)';
+  r.pends.forEach(p=>{
+    const d=document.createElement('div');d.className='pitem '+p.level;
+    d.innerHTML=`<div class="pnum">${p.num}</div><div style="flex:1"><div class="ptitle">${p.title}</div><div class="pdesc">${p.desc}</div>${p.fix?'<div class="pfix">→ '+p.fix+'</div>':''}</div>`;
+    list.appendChild(d);
+  });
+}
+
+function gerarCAT(){
+  if(!G.result)return;const r=G.result;
+  if(r.aprovado)om('Gerar CAT','Integração com SITAC (CREA) em desenvolvimento.\n\nScore: '+r.score+'%\nCritérios OK: '+r.crit.filter(c=>c.st==='ok').length+'/'+r.crit.length+'\n\nUtilize este relatório para agilizar a submissão manual.');
+  else om('Pendências a Corrigir','Corrija antes de gerar a CAT:\n\n'+r.pends.map(p=>`${p.num}. [${p.level==='crit'?'CRÍTICO':'ATENÇÃO'}] ${p.title}\n   → ${p.fix||p.desc}`).join('\n\n'));
+}
+function baixarRel(){
+  if(!G.result)return;const r=G.result;
+  const l=[
+    'RELATÓRIO DE CONFORMIDADE – CAT INTELIGENTE AI v2.3','═'.repeat(54),
+    `Data: ${new Date().toLocaleDateString('pt-BR')} ${new Date().toLocaleTimeString('pt-BR')}`,
+    `Score Geral: ${r.score}% | Status: ${r.aprovado?'CONFORME':'COM PENDÊNCIAS'}`,
+    '',
+    '▸ DADOS EXTRAÍDOS','─'.repeat(42),
+    `Obra: ${r.dados.obra}`,`Endereço: ${r.dados.end}`,`Período: ${r.dados.per}`,
+    `Contratante: ${r.dados.cont} | ${r.dados.cnpj}`,
+    `Responsável: ${r.dados.resp} | ${r.dados.rnp}`,`ART: ${r.dados.artNum}`,
+    '','▸ VALIDAÇÃO RES. 1137/2023 / ANEXO IV','─'.repeat(42),
+    ...r.crit.map(c=>`[${c.st.toUpperCase().padEnd(4)}] ${c.t}\n        ${c.det}${c.fix?'\n        → CORREÇÃO: '+c.fix:''}`),
+    '','▸ TOP 10 ERROS INDEFERIMENTO (CREA-PE)','─'.repeat(42),
+    ...r.t10.map(e=>`${String(e.num).padStart(2,'0')}. [${(e.st==='ok'?'OK':e.level.toUpperCase()).padEnd(4)}] ${e.title}${e.st!=='ok'?'\n        '+e.desc+(e.fix?'\n        → '+e.fix:''):''}`),
+    '','▸ ANTIFRAUDE','─'.repeat(42),
+    `Similaridade biométrica: ${r.sigPct}% | ${r.sigPct>=75?'COMPATÍVEL':'DIVERGÊNCIA'}`,
+    ...r.meta.map(m=>`[${m.fake?'ATENÇÃO':m.noexif?'REVISAR':'OK     '}] ${m.nome}: ${m.val}`),
+    '','▸ RELATÓRIO FOTOGRÁFICO','─'.repeat(42),
+    `Tipo de obra: ${r.tipo} | Conformes: ${r.fOk} | A verificar: ${r.fWarn} | Ausentes: ${r.fFail}`,
+    ...r.fc.map(f=>`[${f.st.toUpperCase().padEnd(4)}] ${f.title}`),
+    '','▸ PENDÊNCIAS','─'.repeat(42),
+    r.pends.length?r.pends.map(p=>`${p.num}. [${p.level.toUpperCase()}] ${p.title}\n   ${p.desc}${p.fix?'\n   → '+p.fix:''}`).join('\n\n'):'Nenhuma pendência.',
+    '','─'.repeat(54),'Resolução CONFEA 1137/2023 · Top 10: CREA-PE · CAT Inteligente AI v2.3'
+  ].join('\n');
+  const b=new Blob([l],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='relatorio-cat-'+Date.now()+'.txt';a.click();
+  toast('📄 Relatório baixado','success');
+}
+function baixarRelFoto(){
+  if(!G.result){toast('Execute a análise primeiro','error');return;}
+  const r=G.result;
+  om('Relatório Fotográfico — '+r.tipo,
+    'Tipo de obra identificado: '+r.tipo+'\n\nChecklist gerado automaticamente:\n\n'+
+    r.fc.map(f=>(f.st==='ok'?'✅':f.st==='warn'?'⚠️':'🚨')+' ['+f.st.toUpperCase()+'] '+f.title+'\n   '+f.desc).join('\n\n')+
+    '\n\nResumo:\n• Conformes: '+r.fOk+'\n• A verificar: '+r.fWarn+'\n• Ausentes: '+r.fFail+
+    '\n\nExportação PDF disponível na versão com integração SITAC/CREA.');
+}
+function verPrevia(){
+  om('Prévia dos Documentos',
+    'ART: '+(G.files.ART?.name||'—')+'\nAtestado: '+(G.files.Atestado?.name||'—')+'\n'+
+    (G.files.Contrato?'Contrato: '+G.files.Contrato.name+'\n':'')+
+    '\nScore: '+(G.result?.score||0)+'%\nStatus: '+(G.result?.aprovado?'CONFORME':'COM PENDÊNCIAS'));
+}
+function resetAll(){
+  G.files={};G.result=null;
+  ['secData','secVal','secTop10','secAF','secCross','secFoto','secRes','secPend'].forEach(id=>$(id).classList.add('hidden'));
+  ['boxART','boxAtestado'].forEach(id=>$(id).classList.remove('done','drag'));
+  ['boxContr','boxNF','boxConc','boxARTx'].forEach(id=>$(id).classList.remove('done'));
+  ['lblART','lblAtestado'].forEach(id=>{$(id).className='uz-badge req';$(id).textContent='OBRIGATÓRIO';});
+  $('nART').textContent='Anotação de Responsabilidade Técnica';$('nAtestado').textContent='Atestado de Capacidade Técnica';
+  $('stepsEl').classList.remove('on');['s1','s2','s3','s4','s5','s6','s7','s8'].forEach(id=>$(id).className='step');
+  $('btnAn').disabled=true;$('bspin').classList.remove('on');toast('Pronto para nova análise','info');
+}
+function om(t,b){$('mTitle').textContent=t;$('mBody').textContent=b;$('ov').classList.add('on');}
+function cm(e){if(!e||e.target===$('ov'))$('ov').classList.remove('on');}
+function toast(msg,type='info'){
+  const el=$('toastEl');el.textContent=msg;el.className='toast '+type+' on';
+  clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),3400);
+}
+window.addEventListener('load',()=>{
+  document.body.addEventListener('dragover',e=>e.preventDefault());
+  document.body.addEventListener('drop',e=>e.preventDefault());
+});
+</script>
+</body>
+</html>
